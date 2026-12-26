@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { ChevronUp } from 'lucide-react';
 
 /**
@@ -9,6 +10,8 @@ import { ChevronUp } from 'lucide-react';
  */
 export function BackToTop() {
     const [isVisible, setIsVisible] = useState(false);
+    const pathname = usePathname();
+    const hiddenOnFlights = pathname?.startsWith('/flights');
 
     useEffect(() => {
         const toggleVisibility = () => {
@@ -34,6 +37,8 @@ export function BackToTop() {
             behavior: 'smooth',
         });
     };
+
+    if (hiddenOnFlights) return null;
 
     return (
         <button
